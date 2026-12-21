@@ -1,0 +1,9 @@
+{
+  "niche": "motivational facts and self-improvement tips for young Indians",
+  "language": "Hinglish (Hindi written in Roman script)",
+  "voice": "hi-IN-MadhurNeural",
+  "scenes": 6,
+  "privacy": "private",
+  "model": "gemini-2.5-flash",
+  "font_path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+}
