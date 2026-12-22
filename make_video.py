@@ -4,6 +4,7 @@ import subprocess
 import textwrap
 
 import edge_tts
+from gtts import gTTS
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
@@ -23,8 +24,19 @@ def render_card(text, path, idx, font_path):
     img.save(path)
 
 
-async def _tts(text, voice, path):
+async def _edge(text, voice, path):
     await edge_tts.Communicate(text, voice).save(path)
+
+
+def make_voice(text, voice, path):
+    """Pehle edge-tts, fail ho to gTTS."""
+    try:
+        asyncio.run(_edge(text, voice, path))
+        if os.path.getsize(path) > 0:
+            return
+    except Exception as e:
+        print("edge-tts failed, gTTS use kar raha hoon:", str(e)[:120])
+    gTTS(text=text, lang="en", tld="co.in").save(path)
 
 
 def _run(cmd):
@@ -39,7 +51,7 @@ def build_video(scenes, cfg, workdir="build"):
         aud = f"{workdir}/voice{i}.mp3"
         clip = f"{workdir}/clip{i}.mp4"
         render_card(scene["text"], img, i, cfg["font_path"])
-        asyncio.run(_tts(scene["text"], cfg["voice"], aud))
+        make_voice(scene["text"], cfg["voice"], aud)
         _run(["ffmpeg", "-y", "-loop", "1", "-i", img, "-i", aud,
               "-c:v", "libx264", "-tune", "stillimage", "-c:a", "aac", "-b:a", "128k",
               "-ar", "44100", "-ac", "2", "-pix_fmt", "yuv420p", "-r", "30", "-shortest", clip])
