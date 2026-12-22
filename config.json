@@ -4,7 +4,7 @@
   "voice": "hi-IN-MadhurNeural",
   "scenes": 6,
   "privacy": "private",
-  "model": "gemini-3.5-flash",
-  "fallback_models": ["gemini-3.5-flash-lite", "gemini-2.5-flash"],
+  "model": "gemini-3.5-flash-lite",
+  "fallback_models": ["gemini-3.8-flash", "gemini-3.5-flash"],
   "font_path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 }
