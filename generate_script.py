@@ -36,7 +36,7 @@ Reply with ONLY valid JSON:
     models = [cfg["model"]] + cfg.get("fallback_models", [])
     last_err = None
     for model in models:
-        for attempt in range(1, 4):
+        for attempt in range(1, 3):
             try:
                 print(f"Trying {model} (attempt {attempt})")
                 return _call(client, model, prompt)
