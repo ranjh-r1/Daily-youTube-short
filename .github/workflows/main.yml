@@ -1,8 +1,8 @@
 name: Daily YouTube Short
 on:
-  schedule:
-    - cron: "30 3 * * *"   # 09:00 AM IST roz
-  workflow_dispatch: {}      # manual Run workflow button
+#  schedule:
+ #   - cron: "30 3 * * *"   # 09:00 AM IST roz
+#  workflow_dispatch: {}      # manual Run workflow button
 
 permissions:
   contents: write
